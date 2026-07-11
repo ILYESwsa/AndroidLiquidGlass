@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.drawOutline
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -65,18 +65,11 @@ private val DefaultOnDrawBackdrop: DrawScope.(DrawScope.() -> Unit) -> Unit = { 
  */
 private fun DrawScope.drawFallbackFrostedSurface(shapeProvider: ShapeProvider) {
     val outline = shapeProvider.shape.createOutline(size, layoutDirection, this)
-
     drawOutline(
         outline = outline,
         color = Color.White.copy(alpha = 0.10f)
     )
-    drawOutline(
-        outline = outline,
-        color = Color.White.copy(alpha = 0.16f),
-        style = Stroke(width = 1f.dp.toPx())
-    )
 }
-
 fun Modifier.drawPlainBackdrop(
     backdrop: Backdrop,
     shape: () -> Shape,
